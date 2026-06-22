@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>彩蛋幕后 - 爱情公寓</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+            background-color: #FFFAF0;
+            color: #333333;
+            line-height: 1.8;
+        }
+
+        /* 导航栏 */
+        .DAOHANG {
+            background-color: #EFA9A9;
+            overflow-x: hidden;
+            box-shadow: 0 4px 20px rgba(239, 169, 169, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .zhilu {
+            color: #F9EBCD;
+            float: right;
+            display: block;
+            font-size: 20px;
+            margin-top: 12px;
+            margin-bottom: 12px;
+            margin-right: 20px;
+        }
+        .DAOHANG .zhilu a {
+            text-decoration: none;
+            color: #F9EBCD;
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        .DAOHANG .zhilu a:hover {
+            background-color: #F9EBCD;
+            color: #EFA9A9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .logo {
+            color: #F9EBCD;
+            float: left;
+            display: block;
+            font-size: 32px;
+            margin-left: 34px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* 主内容区域 */
+        .main-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 80px 20px 60px;
+        }
+
+        /* 页面标题 */
+        .page-title {
+            text-align: center;
+            padding: 40px 0 30px;
+            animation: fadeIn 1.5s ease;
+        }
+
+        .page-title h1 {
+            font-size: 36px;
+            color: #EFA9A9;
+            margin-bottom: 10px;
+        }
+
+        .page-title p {
+            font-size: 16px;
+            color: #666666;
+        }
+
+        /* 分割线 */
+        .divider {
+            width: 80px;
+            height: 3px;
+            background-color: #EFA9A9;
+            margin: 0 auto 30px;
+        }
+
+        /* 板块通用样式 */
+        .section {
+            margin-bottom: 60px;
+            animation: fadeIn 1.5s ease;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 26px;
+            color: #EFA9A9;
+            margin-bottom: 35px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 60px;
+            height: 2px;
+            background-color: #EFA9A9;
+            margin: 15px auto 0;
+        }
+
+        /* 卡片布局 */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background-color: #FFFAF0;
+            border: 2px solid #EFA9A9;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(239, 169, 169, 0.3);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 180px;
+            background-color: #EFA9A9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            animation: gentleShine 4s ease-in-out infinite;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 20px;
+            background-color: #FDF8F0;
+        }
+
+        .card-content h3 {
+            font-size: 18px;
+            color: #EFA9A9;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #EFA9A9;
+            padding-bottom: 10px;
+        }
+
+        .card-content p {
+            font-size: 14px;
+            color: #333333;
+            line-height: 1.9;
+        }
+
+        /* 内容区块 */
+        .content-block {
+            background-color: #fff;
+            border: 2px solid #EFA9A9;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 25px;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            animation: fadeIn 1.5s ease;
+        }
+
+        .content-block:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(239, 169, 169, 0.25);
+        }
+
+        .content-block h3 {
+            font-size: 20px;
+            color: #EFA9A9;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #EFA9A9;
+        }
+
+        .content-block p {
+            font-size: 15px;
+            color: #333333;
+            margin-bottom: 12px;
+        }
+
+        .content-block p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight-text {
+            color: #EFA9A9;
+            font-weight: bold;
+        }
+
+        /* 页脚 */
+        .footer {
+            background-color: #EFA9A9;
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+            animation: fadeIn 2s ease;
+        }
+
+        .footer p {
+            color: #FFFAF0;
+            font-size: 14px;
+        }
+
+        /* 动效定义 */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes gentleShine {
+            0%, 100% {
+                filter: brightness(1);
+            }
+            50% {
+                filter: brightness(1.08);
+            }
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 768px) {
+            .navbar ul {
+                flex-wrap: wrap;
+            }
+
+            .navbar a {
+                padding: 12px 18px;
+                font-size: 14px;
+            }
+
+            .page-title h1 {
+                font-size: 28px;
+            }
+
+            .section-title {
+                font-size: 22px;
+            }
+
+            .main-content {
+                padding: 70px 15px 40px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .content-block {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <div class="DAOHANG">
+        <div class="logo">爱情公寓&nbsp;</div>
+        <div class="zhilu"><a href="首页.html">首页</a>&nbsp; &nbsp; <a href="公寓成员.html">公寓成员</a>&nbsp; &nbsp; <a href="剧集.html">剧集回忆</a>&nbsp; &nbsp; <a href="互动.html">趣味互动</a>&nbsp; &nbsp; <a href="彩蛋幕后.html">彩蛋幕后</a>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;</div>
+    </div>
+
+    <!-- 主内容区域 -->
+    <main class="main-content">
+        <!-- 页面标题 -->
+        <div class="page-title">
+            <h1>彩蛋幕后</h1>
+            <div class="divider"></div>
+            <p>那些藏在镜头背后的欢笑与温情</p>
+        </div>
+
+        <!-- 板块一：爆笑拍摄花絮 -->
+        <section class="section">
+            <h2 class="section-title">爆笑拍摄花絮</h2>
+            <div class="cards">
+                <div class="card">
+                    <div class="card-image">
+                        <img src="彩蛋幕后图/张伟伴娘.jpeg" alt="NG笑场">
+                    </div>
+                    <div class="card-content">
+                        <h3>片场NG笑场素材</h3>
+                        <p>张伟相关桥段极易让全员笑场，伴娘服、欧皓辰翻拍等镜头自然笑场被保留进正片。歌舞排练频繁记错动作产生趣味NG，笑声根本停不下来。</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-image">
+                        <img src="彩蛋幕后图/幕后.png" alt="道具">
+                    </div>
+                    <div class="card-content">
+                        <h3>低成本趣味拍摄细节</h3>
+                        <p>道具循环复用，剧组工作人员客串配角制造即兴笑点。高温棚内演员休息互演名场面，片场氛围轻松欢乐。</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-image">
+                        <img src="彩蛋幕后图/花絮合照.png" alt="敬业">
+                    </div>
+                    <div class="card-content">
+                        <h3>敬业暖心拍摄故事</h3>
+                        <p>全员原声现场收音，长台词反复打磨。冬季外景、高温棚拍依旧认真完成拍摄，敬业精神令人敬佩。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 分割线 -->
+        <div class="divider"></div>
+
+        <!-- 板块二：全系列趣味隐藏彩蛋 -->
+        <section class="section">
+            <h2 class="section-title">全系列趣味隐藏彩蛋</h2>
+            <div class="content-block">
+                <h3>长线搞笑呼应伏笔</h3>
+                <p><span class="highlight-text">贯穿五季如来神掌约定</span>：从第一季埋下的约定，到第五季完美闭环，这个梗贯穿全剧令人印象深刻。</p>
+                <p><span class="highlight-text">双开门厕所心愿</span>：子乔的双开门冰箱梗与厕所名场面遥相呼应，细节控的快乐。</p>
+                <p><span class="highlight-text">张伟全套倒霉人设连环梗</span>：律团先锋、斯内克、张大炮...张伟的倒霉体质成为全剧标志性笑点。</p>
+            </div>
+            <div class="content-block">
+                <h3>趣味道具细节彩蛋</h3>
+                <p><span class="highlight-text">简陋脑洞自制道具</span>：剧组脑洞大开的低成本道具设计，暗藏生活智慧与搞笑创意。</p>
+                <p><span class="highlight-text">角色专属标识水杯</span>：每个角色都有专属水杯，这些小细节细心看才能发现。</p>
+                <p><span class="highlight-text">一菲搞笑做饭造型</span>：一菲做饭的名场面造型，夸张又可爱。</p>
+            </div>
+            <div class="content-block">
+                <h3>温和致敬趣味台词</h3>
+                <p><span class="highlight-text">无厘头影视致敬</span>：剧中大量经典影视桥段致敬，剧迷们找彩蛋乐此不疲。</p>
+                <p><span class="highlight-text">演员临场即兴搞笑台词</span>：演员们的临场发挥成为经典笑点，剧本都写不出的笑果。</p>
+                <p><span class="highlight-text">每季挂画海报暗藏剧情小暗示</span>：背景板上的挂画每季都有小心思，暗示剧情发展。</p>
+            </div>
+        </section>
+
+        <!-- 分割线 -->
+        <div class="divider"></div>
+
+        <!-- 板块三：演员欢乐暖心幕后 -->
+        <section class="section">
+            <h2 class="section-title">演员欢乐暖心幕后</h2>
+            <div class="cards">
+                <div class="card">
+                    <div class="card-image">
+                        <img src="彩蛋幕后图/幕后2.png" alt="日常">
+                    </div>
+                    <div class="card-content">
+                        <h3>片场日常欢乐多</h3>
+                        <p>主演为同校同窗，休息时互相模仿角色、玩憋笑小游戏，即兴编排搞笑小片段。片场秒变开心麻花现场。</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-image">
+                        <img src="彩蛋幕后图/张伟选角.jpg" alt="选角">
+                    </div>
+                    <div class="card-content">
+                        <h3>选角趣味故事</h3>
+                        <p><span class="highlight-text">张伟原为临时客串</span>，因喜剧效果升级为主演，意外成为灵魂角色。新人演员初次合作产生可爱搞笑互动。</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-image">
+                        <img src="彩蛋幕后图/杀青大吉.jpeg" alt="杀青">
+                    </div>
+                    <div class="card-content">
+                        <h3>收官温情回忆</h3>
+                        <p>杀青全员复刻经典搞笑桥段，多年聚会依旧还原剧中名场面。<span class="highlight-text">搭档情谊温暖治愈</span>，戏里戏外都是一家人。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>爱情公寓 | 那些年我们一起追的欢笑与感动</p>
+        </footer>
+    </main>
+</body>
+</html>

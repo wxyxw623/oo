@@ -1,0 +1,678 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>爱情公寓人物性格趣味测试</title>
+<style type="text/css">
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+body {
+  background-color: #FDFAF4;
+  font-family: "Microsoft YaHei", Arial, sans-serif;
+  min-height: 100vh;
+}
+
+/* 顶部导航栏 */
+.DAOHANG {
+  background-color: #EFA9A9;
+  overflow-x: hidden;
+  box-shadow: 0 4px 20px rgba(239, 169, 169, 0.3);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.zhilu {
+  color: #F9EBCD;
+  float: right;
+  display: block;
+  font-size: 20px;
+  margin-top: 12px;
+  margin-bottom: 12px;
+  margin-right: 20px;
+}
+.DAOHANG .zhilu a {
+  text-decoration: none;
+  color: #F9EBCD;
+  display: inline-block;
+  padding: 8px 20px;
+  border-radius: 25px;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+.DAOHANG .zhilu a:hover {
+  background-color: #F9EBCD;
+  color: #EFA9A9;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.logo {
+  color: #F9EBCD;
+  float: left;
+  display: block;
+  font-size: 32px;
+  margin-left: 34px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  font-weight: bold;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+/* 测试容器 */
+.test-container {
+  max-width: 800px;
+  margin: 50px auto;
+  padding: 0 20px;
+  text-align: center;
+}
+
+/* 首页 */
+.home-page {
+  padding: 60px 20px;
+}
+.home-page h1 {
+  color: #EFA9A9;
+  font-size: 48px;
+  margin-bottom: 30px;
+}
+.home-page p {
+  color: #D4898A;
+  font-size: 20px;
+  margin-bottom: 40px;
+  line-height: 1.8;
+}
+.start-btn {
+  display: inline-block;
+  padding: 15px 50px;
+  background-color: #EFA9A9;
+  color: #F9EBCD;
+  text-decoration: none;
+  border-radius: 30px;
+  font-size: 24px;
+  transition: all 0.3s;
+}
+.start-btn:hover {
+  background-color: #D4898A;
+  transform: scale(1.05);
+}
+
+/* 题目页面 */
+.question-page {
+  display: none;
+  padding: 40px 20px;
+}
+.question-page:target {
+  display: block;
+}
+.question-page h2 {
+  color: #EFA9A9;
+  font-size: 32px;
+  margin-bottom: 50px;
+  line-height: 1.6;
+}
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+.option-btn {
+  display: block;
+  padding: 20px 30px;
+  background-color: #F9EBCD;
+  color: #EFA9A9;
+  text-decoration: none;
+  border-radius: 15px;
+  font-size: 20px;
+  transition: all 0.3s;
+  border: 2px solid #EFA9A9;
+}
+.option-btn:hover {
+  background-color: #EFA9A9;
+  color: #F9EBCD;
+  transform: translateX(10px);
+}
+
+/* 结果页面 */
+.result-page {
+  display: none;
+  padding: 40px 20px;
+}
+.result-page:target {
+  display: block;
+}
+.result-page h2 {
+  color: #EFA9A9;
+  font-size: 42px;
+  margin-bottom: 30px;
+}
+.result-page .character-img {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 30px auto;
+  border: 5px solid #EFA9A9;
+}
+.result-page .description {
+  color: #D4898A;
+  font-size: 20px;
+  line-height: 1.8;
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 20px;
+  background-color: #F9EBCD;
+  border-radius: 15px;
+}
+.restart-btn {
+  display: inline-block;
+  padding: 15px 40px;
+  background-color: #EFA9A9;
+  color: #F9EBCD;
+  text-decoration: none;
+  border-radius: 30px;
+  font-size: 20px;
+  margin-top: 30px;
+  transition: all 0.3s;
+}
+.restart-btn:hover {
+  background-color: #D4898A;
+  transform: scale(1.05);
+}
+
+/* 进度指示 */
+.progress {
+  color: #D4898A;
+  font-size: 16px;
+  margin-bottom: 30px;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .logo {
+    font-size: 28px;
+    margin-left: 15px;
+  }
+  .zhilu {
+    font-size: 18px;
+    margin-right: 10px;
+  }
+  .home-page h1 {
+    font-size: 32px;
+  }
+  .home-page p {
+    font-size: 16px;
+  }
+  .question-page h2 {
+    font-size: 24px;
+  }
+  .option-btn {
+    font-size: 16px;
+    padding: 15px 20px;
+  }
+  .result-page h2 {
+    font-size: 32px;
+  }
+  .result-page .description {
+    font-size: 16px;
+  }
+}
+
+/* 默认显示首页 */
+#home {
+  display: block;
+}
+</style>
+</head>
+
+<body>
+<!-- 顶部导航栏 -->
+<div class="DAOHANG">
+  <div class="logo">爱情公寓&nbsp;</div>
+  <div class="zhilu"><a href="首页.html">首页</a>&nbsp; &nbsp; <a href="公寓成员.html">公寓成员</a>&nbsp; &nbsp; <a href="剧集.html">剧集回忆</a>&nbsp; &nbsp; <a href="互动.html">趣味互动</a>&nbsp; &nbsp; <a href="彩蛋幕后.html">彩蛋幕后</a>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;</div>
+</div>
+
+<!-- 测试容器 -->
+<div class="test-container">
+  
+  <!-- 首页 -->
+  <div id="home" class="home-page">
+    <h1>《爱情公寓人物性格趣味测试》</h1>
+    <p>最好的朋友在身边，最爱的人在对面<br>想知道你最像爱情公寓里的哪位角色吗？<br>快来完成趣味测试题，揭晓答案吧！</p>
+    <a href="#q1" class="start-btn">开始测试</a>
+  </div>
+
+  <!-- 第1题 -->
+  <div id="q1" class="question-page">
+    <h2>休息日你的状态更接近？</h2>
+    <div class="options">
+      <a href="#q2" class="option-btn">A. 宅家躺平、随缘摆烂</a>
+      <a href="#q3" class="option-btn">B. 出门折腾、有事就冲</a>
+    </div>
+  </div>
+
+  <!-- 第2题 -->
+  <div id="q2" class="question-page">
+    <h2>遇事容易纠结吗？</h2>
+    <div class="options">
+      <a href="#q4" class="option-btn">A. 反复内耗难抉择</a>
+      <a href="#q5" class="option-btn">B. 无所谓凑活就行</a>
+    </div>
+  </div>
+
+  <!-- 第3题 -->
+  <div id="q3" class="question-page">
+    <h2>朋友求助你的第一反应？</h2>
+    <div class="options">
+      <a href="#q6" class="option-btn">A. 主动扛事全力帮忙</a>
+      <a href="#q7" class="option-btn">B. 简单安慰不掺和太多</a>
+    </div>
+  </div>
+
+  <!-- 第4题 -->
+  <div id="q4" class="question-page">
+    <h2>闲暇更偏爱哪种相处？</h2>
+    <div class="options">
+      <a href="#q4-2" class="option-btn">A. 暗恋被动，不敢主动表白</a>
+      <a href="#q4-2" class="option-btn">B. 独立清醒，事业优先</a>
+    </div>
+  </div>
+
+  <!-- 4-2题 -->
+  <div id="q4-2" class="question-page">
+    <h2>面对误会你会？</h2>
+    <div class="options">
+      <a href="#q4-3" class="option-btn">A. 默默隐忍不辩解</a>
+      <a href="#q4-3" class="option-btn">B. 冷静沟通讲清楚</a>
+    </div>
+  </div>
+
+  <!-- 4-3题 -->
+  <div id="q4-3" class="question-page">
+    <h2>日常消费观念？</h2>
+    <div class="options">
+      <a href="#q4-4" class="option-btn">A. 精打细算舍不得花钱</a>
+      <a href="#q4-4" class="option-btn">B. 大方舍得投资自己</a>
+    </div>
+  </div>
+
+  <!-- 4-4题 -->
+  <div id="q4-4" class="question-page">
+    <h2>面对他人非议？</h2>
+    <div class="options">
+      <a href="#result-zengxiaoxian" class="option-btn">A. 自我怀疑内耗</a>
+      <a href="#result-qinyumo" class="option-btn">B. 不在意他人眼光</a>
+    </div>
+  </div>
+
+  <!-- 第5题 -->
+  <div id="q5" class="question-page">
+    <h2>性格底色？</h2>
+    <div class="options">
+      <a href="#q5-2" class="option-btn">A. 心软温柔容易共情他人</a>
+      <a href="#q5-2" class="option-btn">B. 佛系淡然不爱与人争执</a>
+    </div>
+  </div>
+
+  <!-- 5-2题 -->
+  <div id="q5-2" class="question-page">
+    <h2>遇到委屈会？</h2>
+    <div class="options">
+      <a href="#q5-3" class="option-btn">A. 偷偷难过藏心里</a>
+      <a href="#q5-3" class="option-btn">B. 转眼就忘不放在心上</a>
+    </div>
+  </div>
+
+  <!-- 5-3题 -->
+  <div id="q5-3" class="question-page">
+    <h2>休闲爱好？</h2>
+    <div class="options">
+      <a href="#q5-4" class="option-btn">A. 追剧吃甜食放松</a>
+      <a href="#q5-4" class="option-btn">B. 户外运动放空自己</a>
+    </div>
+  </div>
+
+  <!-- 5-4题 -->
+  <div id="q5-4" class="question-page">
+    <h2>对待理想？</h2>
+    <div class="options">
+      <a href="#result-galijiang" class="option-btn">A. 简单知足安稳度日</a>
+      <a href="#result-luzhanbo" class="option-btn">B. 心怀纯粹宏大理想</a>
+    </div>
+  </div>
+
+  <!-- 第6题 -->
+  <div id="q6" class="question-page">
+    <h2>发生矛盾你的风格？</h2>
+    <div class="options">
+      <a href="#q8" class="option-btn">A. 强势讲道理绝不认输</a>
+      <a href="#q9" class="option-btn">B. 温柔包容主动低头让步</a>
+    </div>
+  </div>
+
+  <!-- 第7题 -->
+  <div id="q7" class="question-page">
+    <h2>生活追求？</h2>
+    <div class="options">
+      <a href="#q7-2" class="option-btn">A. 精致简约松弛感</a>
+      <a href="#q12" class="option-btn">B. 热闹爱折腾新鲜感</a>
+    </div>
+  </div>
+
+  <!-- 7-2题 -->
+  <div id="q7-2" class="question-page">
+    <h2>社交方式？</h2>
+    <div class="options">
+      <a href="#q7-3" class="option-btn">A. 不喜繁杂社交独处舒服</a>
+      <a href="#q7-3" class="option-btn">B. 乐于结识新朋友聚会</a>
+    </div>
+  </div>
+
+  <!-- 7-3题 -->
+  <div id="q7-3" class="question-page">
+    <h2>恋爱观？</h2>
+    <div class="options">
+      <a href="#q7-4" class="option-btn">A. 随缘不强求顺其自然</a>
+      <a href="#q7-4" class="option-btn">B. 期待浪漫轰轰烈烈</a>
+    </div>
+  </div>
+
+  <!-- 7-4题 -->
+  <div id="q7-4" class="question-page">
+    <h2>物质态度？</h2>
+    <div class="options">
+      <a href="#result-linwanyu" class="option-btn">A. 不看重财富自由随心</a>
+      <a href="#result-zhaohaitang" class="option-btn">B. 愿意为爱好花钱享受</a>
+    </div>
+  </div>
+
+  <!-- 第8题 -->
+  <div id="q8" class="question-page">
+    <h2>做事特点？</h2>
+    <div class="options">
+      <a href="#q8-2" class="option-btn">A. 胜负欲强事事争先</a>
+      <a href="#q8-2" class="option-btn">B. 守规矩讲公平重道义</a>
+    </div>
+  </div>
+
+  <!-- 8-2题 -->
+  <div id="q8-2" class="question-page">
+    <h2>遇到不公？</h2>
+    <div class="options">
+      <a href="#q8-3" class="option-btn">A. 当场强硬反击</a>
+      <a href="#q8-3" class="option-btn">B. 讲道理走正规途径</a>
+    </div>
+  </div>
+
+  <!-- 8-3题 -->
+  <div id="q8-3" class="question-page">
+    <h2>对待亲友？</h2>
+    <div class="options">
+      <a href="#q8-4" class="option-btn">A. 护短，谁欺负身边人不行</a>
+      <a href="#q8-4" class="option-btn">B. 客观评判不偏袒任何人</a>
+    </div>
+  </div>
+
+  <!-- 8-4题 -->
+  <div id="q8-4" class="question-page">
+    <h2>处理难题？</h2>
+    <div class="options">
+      <a href="#result-huyifei" class="option-btn">A. 快速果断立刻解决</a>
+      <a href="#result-zhangwei" class="option-btn">B. 按流程慢慢梳理取证</a>
+    </div>
+  </div>
+
+  <!-- 第9题 -->
+  <div id="q9" class="question-page">
+    <h2>恋爱相处模式？</h2>
+    <div class="options">
+      <a href="#q10" class="option-btn">A. 黏人甜蜜时刻分不开</a>
+      <a href="#q11" class="option-btn">B. 彼此独立留有空间</a>
+    </div>
+  </div>
+
+  <!-- 第10题 -->
+  <div id="q10" class="question-page">
+    <h2>自身特长？</h2>
+    <div class="options">
+      <a href="#q10-2" class="option-btn">A. 软萌可爱擅长撒娇哄人</a>
+      <a href="#q10-2" class="option-btn">B. 脑洞大爱演戏脑洞不断</a>
+    </div>
+  </div>
+
+  <!-- 10-2题 -->
+  <div id="q10-2" class="question-page">
+    <h2>情绪调节？</h2>
+    <div class="options">
+      <a href="#q10-3" class="option-btn">A. 难过就直白流露出来</a>
+      <a href="#q10-3" class="option-btn">B. 用搞笑掩饰坏心情</a>
+    </div>
+  </div>
+
+  <!-- 10-3题 -->
+  <div id="q10-3" class="question-page">
+    <h2>待人方式？</h2>
+    <div class="options">
+      <a href="#q10-4" class="option-btn">A. 心软容易原谅别人</a>
+      <a href="#q10-4" class="option-btn">B. 记仇但不会主动报复</a>
+    </div>
+  </div>
+
+  <!-- 10-4题 -->
+  <div id="q10-4" class="question-page">
+    <h2>看待爱情？</h2>
+    <div class="options">
+      <a href="#result-chenmeijia" class="option-btn">A. 纯粹简单只想好好相爱</a>
+      <a href="#result-tangyouyou" class="option-btn">B. 恋爱需要趣味和新鲜感</a>
+    </div>
+  </div>
+
+  <!-- 第11题 -->
+  <div id="q11" class="question-page">
+    <h2>思考习惯？</h2>
+    <div class="options">
+      <a href="#q11-2" class="option-btn">A. 做事严谨有固定标准</a>
+      <a href="#q11-2" class="option-btn">B. 逻辑至上擅长理性分析</a>
+    </div>
+  </div>
+
+  <!-- 11-2题 -->
+  <div id="q11-2" class="question-page">
+    <h2>对待热爱的事？</h2>
+    <div class="options">
+      <a href="#q11-3" class="option-btn">A. 死磕细节追求完美</a>
+      <a href="#q11-3" class="option-btn">B. 快速抓核心找最优解</a>
+    </div>
+  </div>
+
+  <!-- 11-3题 -->
+  <div id="q11-3" class="question-page">
+    <h2>社交表达？</h2>
+    <div class="options">
+      <a href="#q11-4" class="option-btn">A. 不善言辞内心真诚</a>
+      <a href="#q11-4" class="option-btn">B. 条理清晰说话有逻辑</a>
+    </div>
+  </div>
+
+  <!-- 11-4题 -->
+  <div id="q11-4" class="question-page">
+    <h2>规划能力？</h2>
+    <div class="options">
+      <a href="#result-guangu" class="option-btn">A. 按计划严格执行不改动</a>
+      <a href="#result-zhugedali" class="option-btn">B. 灵活变通随时调整方案</a>
+    </div>
+  </div>
+
+  <!-- 第12题 -->
+  <div id="q12" class="question-page">
+    <h2>异性相处风格？</h2>
+    <div class="options">
+      <a href="#q12-2" class="option-btn">A. 情商高擅长社交撩人</a>
+      <a href="#q12-2" class="option-btn">B. 文艺多金热衷写诗表白</a>
+    </div>
+  </div>
+
+  <!-- 12-2题 -->
+  <div id="q12-2" class="question-page">
+    <h2>内心对待感情？</h2>
+    <div class="options">
+      <a href="#q12-3" class="option-btn">A. 看似花心实则专一深情</a>
+      <a href="#q12-3" class="option-btn">B. 热烈直白敢大胆追爱</a>
+    </div>
+  </div>
+
+  <!-- 12-3题 -->
+  <div id="q12-3" class="question-page">
+    <h2>面对挫折？</h2>
+    <div class="options">
+      <a href="#q12-4" class="option-btn">A. 表面无所谓私下自愈</a>
+      <a href="#q12-4" class="option-btn">B. 越挫越勇不会轻易摆烂</a>
+    </div>
+  </div>
+
+  <!-- 12-4题 -->
+  <div id="q12-4" class="question-page">
+    <h2>交友态度？</h2>
+    <div class="options">
+      <a href="#result-lvziqiao" class="option-btn">A. 愿意照顾身边所有人</a>
+      <a href="#result-zhaohaitang" class="option-btn">B. 偏爱和同频好友相处</a>
+    </div>
+  </div>
+
+  <!-- 结果页面：曾小贤 -->
+  <div id="result-zengxiaoxian" class="result-page">
+    <h2>你是：曾小贤</h2>
+    <img src="成员剧照/曾小贤.jpeg" alt="曾小贤" class="character-img">
+    <div class="description">
+      纠结犹豫的电台咸鱼，嘴硬心软、温柔被动，看似佛系摆烂，实则最重感情，被动温柔型主角。
+    </div>
+    <a href="#home" class="restart-btn">重新测试</a>
+  </div>
+
+  <!-- 结果页面：胡一菲 -->
+  <div id="result-huyifei" class="result-page">
+    <h2>你是：胡一菲</h2>
+    <img src="成员剧照/胡一菲.jpeg" alt="胡一菲" class="character-img">
+    <div class="description">
+      气场超强的全能女王，果断强势、护短仗义，嘴硬心软，永远是朋友最靠谱的靠山。
+    </div>
+    <a href="#home" class="restart-btn">重新测试</a>
+  </div>
+
+  <!-- 结果页面：吕子乔 -->
+  <div id="result-lvziqiao" class="result-page">
+    <h2>你是：吕子乔</h2>
+    <img src="成员剧照/吕子乔.jpeg" alt="吕子乔" class="character-img">
+    <div class="description">
+      情商天花板，洒脱通透、看透人情，看似玩世不恭，专一起来超级深情。
+    </div>
+    <a href="#home" class="restart-btn">重新测试</a>
+  </div>
+
+  <!-- 结果页面：陈美嘉 -->
+  <div id="result-chenmeijia" class="result-page">
+    <h2>你是：陈美嘉</h2>
+    <img src="成员剧照/陈美嘉.jpeg" alt="陈美嘉" class="character-img">
+    <div class="description">
+      天真柔软的小甜妹，心软善良、超级恋旧，可爱又治愈，永远对生活满怀温柔。
+    </div>
+    <a href="#home" class="restart-btn">重新测试</a>
+  </div>
+
+  <!-- 结果页面：关谷神奇 -->
+  <div id="result-guangu" class="result-page">
+    <h2>你是：关谷神奇</h2>
+    <img src="成员剧照/关谷.jpg" alt="关谷神奇" class="character-img">
+    <div class="description">
+      严谨认真的匠人，偏执专一、温柔真诚，有自己的原则和热爱，踏实又靠谱。
+    </div>
+    <a href="#home" class="restart-btn">重新测试</a>
+  </div>
+
+  <!-- 结果页面：唐悠悠 -->
+  <div id="result-tangyouyou" class="result-page">
+    <h2>你是：唐悠悠</h2>
+    <img src="成员剧照/唐悠悠.jpeg" alt="唐悠悠" class="character-img">
+    <div class="description">
+      脑洞爆棚的开心果，古灵精怪、乐观通透，自带笑点，永远热爱生活与爱人。
+    </div>
+    <a href="#home" class="restart-btn">重新测试</a>
+  </div>
+
+  <!-- 结果页面：陆展博 -->
+  <div id="result-luzhanbo" class="result-page">
+    <h2>你是：陆展博</h2>
+    <img src="成员剧照/陆展博.jpeg" alt="陆展博" class="character-img">
+    <div class="description">
+      单纯善良的理想主义者，温柔佛系、心思纯粹，待人永远真诚。
+    </div>
+    <a href="#home" class="restart-btn">重新测试</a>
+  </div>
+
+  <!-- 结果页面：林宛瑜 -->
+  <div id="result-linwanyu" class="result-page">
+    <h2>你是：林宛瑜</h2>
+    <img src="成员剧照/婉瑜.jpeg" alt="林宛瑜" class="character-img">
+    <div class="description">
+      松弛优雅的文艺少女，通透洒脱、不慕喧嚣，温柔独立，自带高级松弛感。
+    </div>
+    <a href="#home" class="restart-btn">重新测试</a>
+  </div>
+
+  <!-- 结果页面：秦羽墨 -->
+  <div id="result-qinyumo" class="result-page">
+    <h2>你是：秦羽墨</h2>
+    <img src="成员剧照/秦羽墨.jpeg" alt="秦羽墨" class="character-img">
+    <div class="description">
+      清醒独立大女主，通透理智、体面从容，情绪稳定，人间清醒又温柔。
+    </div>
+    <a href="#home" class="restart-btn">重新测试</a>
+  </div>
+
+  <!-- 结果页面：张伟 -->
+  <div id="result-zhangwei" class="result-page">
+    <h2>你是：张伟</h2>
+    <img src="成员剧照/张伟.jpeg" alt="张伟" class="character-img">
+    <div class="description">
+      正直善良打工人，正义心软、懂得包容，时常倒霉但本性真诚善良。
+    </div>
+    <a href="#home" class="restart-btn">重新测试</a>
+  </div>
+
+  <!-- 结果页面：诸葛大力 -->
+  <div id="result-zhugedali" class="result-page">
+    <h2>你是：诸葛大力</h2>
+    <img src="成员剧照/诸葛大力.jpeg" alt="诸葛大力" class="character-img">
+    <div class="description">
+      超强理性学霸，逻辑在线、清醒独立，做事果断，颜值智商双在线。
+    </div>
+    <a href="#home" class="restart-btn">重新测试</a>
+  </div>
+
+  <!-- 结果页面：咖喱酱 -->
+  <div id="result-galijiang" class="result-page">
+    <h2>你是：咖喱酱</h2>
+    <img src="成员剧照/咖喱酱.jpeg" alt="咖喱酱" class="character-img">
+    <div class="description">
+      温柔软糯治愈系女孩，单纯可爱、心地善良，阳光温暖，亲和力拉满。
+    </div>
+    <a href="#home" class="restart-btn">重新测试</a>
+  </div>
+
+  <!-- 结果页面：赵海棠 -->
+  <div id="result-zhaohaitang" class="result-page">
+    <h2>你是：赵海棠</h2>
+    <img src="成员剧照/赵海棠.jpeg" alt="赵海棠" class="character-img">
+    <div class="description">
+      热烈张扬浪漫少年，热情直白、敢爱敢恨，鲜活热闹，永远元气满满。
+    </div>
+    <a href="#home" class="restart-btn">重新测试</a>
+  </div>
+
+</div>
+</body>
+</html>
