@@ -1,0 +1,263 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>无标题文档</title>
+<style type="text/css">
+* {
+	padding: 0;
+	margin: 0;
+	box-sizing: border-box;
+}
+body {
+	background-color: #FDFAF4;
+	background-image: linear-gradient(135deg, #FFF9F0 0%, #FFFBF5 50%, #FFF5EB 100%);
+	font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+	min-height: 100vh;
+}
+
+.DAOHANG {
+	background-color: #EFA9A9;
+	overflow-x: hidden;
+	box-shadow: 0 4px 20px rgba(239, 169, 169, 0.3);
+	position: sticky;
+	top: 0;
+	z-index: 1000;
+}
+
+.zhilu {
+	color: #F9EBCD;
+	float: right;
+	display: block;
+	font-size: 20px;
+	margin-top: 12px;
+	margin-bottom: 12px;
+	margin-right: 20px;
+}
+.DAOHANG .zhilu a {
+	text-decoration: none;
+	color: #F9EBCD;
+	display: inline-block;
+	padding: 8px 20px;
+	border-radius: 25px;
+	transition: all 0.3s ease;
+	font-weight: 500;
+}
+.DAOHANG .zhilu a:hover {
+	background-color: #F9EBCD;
+	color: #EFA9A9;
+	transform: translateY(-2px);
+	box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.logo {
+	color: #F9EBCD;
+	float: left;
+	display: block;
+	font-size: 32px;
+	margin-left: 34px;
+	margin-top: 10px;
+	margin-bottom: 10px;
+	font-weight: bold;
+	text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.ggy {
+	display: block;
+	width: 90%;
+	max-width: 1200px;
+	background: linear-gradient(135deg, #F9EBCD 0%, #FFF5E6 100%);
+	margin: 30px auto 0;
+	padding: 25px 40px;
+	color: #EFA9A9;
+	font-size: 28px;
+	text-align: center;
+	border-radius: 20px;
+	box-shadow: 0 8px 30px rgba(239, 169, 169, 0.2);
+	font-weight: 600;
+	letter-spacing: 2px;
+	animation: fadeInDown 0.8s ease;
+}
+
+.tupian {
+	margin: 50px auto;
+	overflow: hidden;
+	width: 90%;
+	max-width: 1300px;
+	display: flex;
+	justify-content: center;
+	gap: 30px;
+	flex-wrap: wrap;
+}
+.one, .two {
+	flex: 1;
+	min-width: 300px;
+	max-width: 600px;
+	border-radius: 15px;
+	overflow: hidden;
+	box-shadow: 0 10px 40px rgba(239, 169, 169, 0.25);
+}
+.one img, .two img {
+	width: 100%;
+	height: auto;
+	display: block;
+}
+
+.danmu-wrap {
+	width: 100%;
+	max-width: 1400px;
+	margin: 0 auto;
+	height: 220px;
+	overflow: hidden;
+	position: relative;
+	background: linear-gradient(145deg, #FFF, #FFFBF5);
+	border-radius: 20px;
+	box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+	border: 1px solid rgba(239, 169, 169, 0.1);
+}
+.danmu-row {
+	position: absolute;
+	white-space: nowrap;
+	font-size: 22px;
+	color: #EFA9A9;
+	animation: move 45s linear infinite;
+	display: inline-block;
+	letter-spacing: 2px;
+	font-weight: 500;
+}
+
+.bottom {
+	display: block;
+	background: linear-gradient(135deg, #EFA9A9 0%, #F5B5B5 100%);
+	width: 100%;
+	padding: 20px 0;
+	font-size: 28px;
+	text-align: center;
+	color: #F9EBCD;
+	font-weight: 600;
+	letter-spacing: 3px;
+	margin-top: 30px;
+	box-shadow: 0 -4px 20px rgba(239, 169, 169, 0.2);
+}
+
+@keyframes move {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+@keyframes fadeInDown {
+	from {
+		opacity: 0;
+		transform: translateY(-30px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.petal-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 999;
+}
+.petal {
+    position: absolute;
+    top: -8%;
+    width: 14px;
+    height: 14px;
+    background: #ffc8d0;
+    border-radius: 50% 0 50% 50%;
+    opacity: 0.75;
+    animation: fall linear infinite;
+}
+@keyframes fall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.75;
+    }
+    100% {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 768px) {
+	.ggy {
+		font-size: 20px;
+		padding: 20px 25px;
+		width: 95%;
+	}
+	.tupian {
+		flex-direction: column;
+		align-items: center;
+		gap: 20px;
+	}
+	.one, .two {
+		min-width: 280px;
+	}
+	.danmu-wrap {
+		height: 180px;
+	}
+	.danmu-row {
+		font-size: 16px;
+	}
+	.bottom {
+		font-size: 22px;
+		padding: 15px 0;
+	}
+}
+</style>
+</head>
+
+<body>
+<div class="DAOHANG">
+  <div class="logo">爱情公寓&nbsp;</div>
+  <div class="zhilu"><a href="首页.html">首页</a>&nbsp; &nbsp; <a href="公寓成员.html">公寓成员</a>&nbsp; &nbsp; <a href="剧集.html">剧集回忆</a>&nbsp; &nbsp; <a href="互动.html">趣味互动</a>&nbsp; &nbsp; <a href="彩蛋幕后.html">彩蛋幕后</a>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;</div>
+</div>
+<div class="ggy">欢迎回到爱情公寓，最好的朋友在身边，最爱的人在对面&nbsp;</div>
+<div class="tupian">
+  <div class="one"><img src="IMG_6486(20260611-124908).JPG" alt="" width="600" height="auto"/></div>
+  <div class="two"><img src="IMG_6488(20260611-124857).JPG" alt="" width="600" height="auto"/></div>
+</div>
+<div class="danmu-wrap">
+  <div class="danmu-row" style="top: 15px;">别以为世界抛弃了你，世界压根就没空搭理你　　　永远不要害怕被别人讨厌，因为你也随时有可能讨厌别人　　　即使明天是世界末日，我们一样穿着得体，这是一种人生态度　　　惊喜就像盒子里的巧克力糖，你永远不知道下一颗会有多粘牙　　　离别是重逢的开始，这一次的离别是为了下一次更好的相遇　　　别以为世界抛弃了你，世界压根就没空搭理你　　　永远不要害怕被别人讨厌，因为你也随时有可能讨厌别人　　　即使明天是世界末日，我们一样穿着得体，这是一种人生态度　　　惊喜就像盒子里的巧克力糖，你永远不知道下一颗会有多粘牙　　　离别是重逢的开始，这一次的离别是为了下一次更好的相遇</div>
+  <div class="danmu-row" style="top: 60px;">火车是朝前开的，去哪并不重要，重要的是窗外的风景　　　永远不要歧视疯子，他只是和你的世界观不同而已　　　生活，就是生出来，活下去，其它的都是浮云，活得潇洒一点　　　在我安定下来，找到一个合适的终身伴侣之前，我得先找到我自己　　　多读书，多看报，少吃零食，多睡觉　　　火车是朝前开的，去哪并不重要，重要的是窗外的风景　　　永远不要歧视疯子，他只是和你的世界观不同而已　　　生活，就是生出来，活下去，其它的都是浮云，活得潇洒一点　　　在我安定下来，找到一个合适的终身伴侣之前，我得先找到我自己　　　多读书，多看报，少吃零食，多睡觉</div>
+  <div class="danmu-row" style="top: 105px;">人生就像滤纸，总会遇见几个渣渣　　　不要跟我比懒，我懒得跟你比　　　要么功课做在事前，要么小抄带在身边　　　我们是除夕夜街头两个即将放飞理想的有志青年　　　真爱无敌　　　珍惜你的不良嗜好，那可能是你热爱生活的主要原因　　　好男人就是我，我就是曾小贤　　　人生就像滤纸，总会遇见几个渣渣　　　不要跟我比懒，我懒得跟你比　　　要么功课做在事前，要么小抄带在身边　　　我们是除夕夜街头两个即将放飞理想的有志青年　　　真爱无敌　　　珍惜你的不良嗜好，那可能是你热爱生活的主要原因　　　好男人就是我，我就是曾小贤</div>
+  <div class="danmu-row" style="top: 150px;">一三得三，二三得六，三八妇女节　　　我一口盐汽水喷死你　　　彪悍的人生不需要解释　　　人生没有彩排，每一天都是现场直播 现在不玩命，将来命玩你　　　去跑，去跳，去做一个漂亮的倒挂金钩　　　死不可怕，坐着等死才可怕　　　原谅他是上帝的事儿，我的任务是送他去见上帝！　　　一三得三，二三得六，三八妇女节　　　我一口盐汽水喷死你　　　彪悍的人生不需要解释　　　人生没有彩排，每一天都是现场直播 现在不玩命，将来命玩你　　　去跑，去跳，去做一个漂亮的倒挂金钩　　　死不可怕，坐着等死才可怕　　　原谅他是上帝的事儿，我的任务是送他去见上帝！</div>
+</div>
+<div class="petal-container">
+  <div class="petal" style="left:5%;animation-duration:9s;animation-delay:0s"></div>
+  <div class="petal" style="left:18%;animation-duration:11s;animation-delay:1s"></div>
+  <div class="petal" style="left:32%;animation-duration:8s;animation-delay:2s"></div>
+  <div class="petal" style="left:45%;animation-duration:10s;animation-delay:0.6s"></div>
+  <div class="petal" style="left:58%;animation-duration:12s;animation-delay:1.6s"></div>
+  <div class="petal" style="left:71%;animation-duration:9s;animation-delay:2.4s"></div>
+  <div class="petal" style="left:84%;animation-duration:11s;animation-delay:0.9s"></div>
+  <div class="petal" style="left:95%;animation-duration:8s;animation-delay:1.9s"></div>
+
+  <div class="petal" style="left:12%;animation-duration:10s;animation-delay:3s"></div>
+  <div class="petal" style="left:25%;animation-duration:12s;animation-delay:4s"></div>
+  <div class="petal" style="left:38%;animation-duration:9s;animation-delay:3.5s"></div>
+  <div class="petal" style="left:51%;animation-duration:11s;animation-delay:4.5s"></div>
+  <div class="petal" style="left:64%;animation-duration:8s;animation-delay:3.2s"></div>
+  <div class="petal" style="left:77%;animation-duration:10s;animation-delay:5s"></div>
+  <div class="petal" style="left:89%;animation-duration:12s;animation-delay:3.8s"></div>
+
+  <div class="petal" style="left:8%;animation-duration:11s;animation-delay:6s"></div>
+  <div class="petal" style="left:22%;animation-duration:9s;animation-delay:7s"></div>
+  <div class="petal" style="left:40%;animation-duration:10s;animation-delay:6.5s"></div>
+  <div class="petal" style="left:53%;animation-duration:12s;animation-delay:7.2s"></div>
+  <div class="petal" style="left:68%;animation-duration:8s;animation-delay:6.8s"></div>
+  <div class="petal" style="left:81%;animation-duration:11s;animation-delay:7.5s"></div>
+	
+</div>
+	
+<div class="bottom">仔细留意花瓣飘来的方向&nbsp;</div>
+	
+</body>
+</html>
